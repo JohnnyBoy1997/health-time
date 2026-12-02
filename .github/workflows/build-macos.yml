@@ -1,0 +1,80 @@
+name: Build macOS app
+
+# 在 GitHub 的 macOS 机器上打包，产出 .app 和 .dmg。
+# 用法：把 macos/ 目录推到仓库，Actions 会自动跑。
+# 也可以手动触发：Actions → Build macOS app → Run workflow
+
+on:
+  push:
+    paths:
+      - 'macos/**'
+      - '.github/workflows/build-macos.yml'
+  pull_request:
+    paths:
+      - 'macos/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build .app and .dmg
+    runs-on: macos-14          # Apple Silicon
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        working-directory: macos
+        run: |
+          python -m pip install --upgrade pip
+          pip install pillow numpy pyinstaller
+
+      - name: Generate preview (sanity check)
+        working-directory: macos
+        run: python preview.py
+
+      - name: Build .app and .dmg
+        working-directory: macos
+        run: |
+          chmod +x build_mac.sh
+          ./build_mac.sh
+
+      - name: Show what was built
+        working-directory: macos
+        run: |
+          echo "--- dist ---"
+          ls -lah dist/
+          echo ""
+          echo "--- app bundle ---"
+          du -sh "dist/Health Time.app" || true
+
+      - name: Upload DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: HealthTime-dmg
+          path: macos/dist/*.dmg
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload .app (zipped)
+        uses: actions/upload-artifact@v4
+        with:
+          name: HealthTime-app
+          path: macos/dist/*.app
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload preview images
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: macos/build/preview_*.png
+          if-no-files-found: warn
+          retention-days: 7

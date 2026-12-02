@@ -1,0 +1,28 @@
+# 默认按文本处理，检出时用平台原生换行
+* text=auto
+
+# --- 必须是 LF 的文件 ---
+# shell 脚本在 macOS 上用 CRLF 会报 "bad interpreter: /bin/bash^M"
+*.sh            text eol=lf
+*.yml           text eol=lf
+*.yaml          text eol=lf
+*.plist         text eol=lf
+
+# Python 也统一 LF，避免跨平台 diff 噪音
+*.py            text eol=lf
+
+# --- Windows 专用，保留 CRLF ---
+*.iss           text eol=crlf
+*.manifest      text eol=crlf
+*.ps1           text eol=crlf
+*.bat           text eol=crlf
+*.cmd           text eol=crlf
+
+# --- 二进制，不做任何转换 ---
+*.png           binary
+*.ico           binary
+*.icns          binary
+*.exe           binary
+*.dmg           binary
+*.ttf           binary
+*.ttc           binary

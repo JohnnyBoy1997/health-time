@@ -1,0 +1,62 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+*.spec
+
+# --- macOS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+macos/build/
+macos/dist/
+macos/*.spec
+macos/.venv/
+
+# --- Windows ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# --- 构建产物 ---
+# PyInstaller 出的 exe（32 MB，用脚本重新生成即可，不进仓库）
+HealthTime.exe
+health_time/*.exe
+
+# Inno Setup 出的安装包
+installer/*.exe
+installer/*.dmg
+
+# --- IDE / 编辑器 ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- 日志与临时文件 ---
+*.log
+health-time-debug.log
+_run.log
+_err.log
+
+# --- 截图与调试输出 ---
+_wizard.png
+_panel*.png
+_final_check.png
+_txt*.png
+_menu*.png
+_rust*.png
