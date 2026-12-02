@@ -17,7 +17,8 @@ on:
 jobs:
   build:
     name: Build .app and .dmg
-    runs-on: macos-14          # Apple Silicon
+    # macos-latest 由 GitHub 分配可用机型，避免固定标签在某些账号下不受支持
+    runs-on: macos-latest
     timeout-minutes: 30
 
     steps:
