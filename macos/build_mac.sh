@@ -57,7 +57,11 @@ source "$VENV/bin/activate"
 
 say "安装依赖"
 python -m pip install --upgrade pip --quiet
-python -m pip install --quiet pillow numpy pyinstaller
+if [[ -f requirements.txt ]]; then
+  python -m pip install --quiet -r requirements.txt
+else
+  python -m pip install --quiet pillow numpy pyinstaller
+fi
 ok "Pillow $(python -c 'import PIL;print(PIL.__version__)') / numpy $(python -c 'import numpy;print(numpy.__version__)')"
 
 # --- 图标 -------------------------------------------------------------------

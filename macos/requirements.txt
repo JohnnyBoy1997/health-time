@@ -1,0 +1,8 @@
+# Health Time 运行时与打包依赖
+# macOS 打包用；Windows 版用的是同样的库
+
+Pillow>=10.0.0
+numpy>=1.24.0
+
+# 打包工具
+pyinstaller>=6.0.0
